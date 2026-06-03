@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>受験のその先 | AI時代を生き抜く力を育てる家庭教師</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --main: #0F172A;
+      --accent: #3B82F6;
+      --accent-light: #E0F2FE;
+      --gray: #64748B;
+      --border: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--main);
+      font-family: 'Noto Sans JP', 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6rem 1.5rem 4rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, #DBEAFE 0%, #EFF6FF 40%, #FFFFFF 75%);
+      z-index: 0;
+    }
+
+    /* Animated floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.35;
+      animation: drift linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 500px; height: 500px; background: #BFDBFE; top: -100px; left: -100px; animation-duration: 20s; }
+    .orb-2 { width: 350px; height: 350px; background: #93C5FD; top: 200px; right: -80px; animation-duration: 25s; animation-delay: -8s; }
+    .orb-3 { width: 250px; height: 250px; background: #BAE6FD; bottom: 100px; left: 30%; animation-duration: 18s; animation-delay: -5s; }
+
+    @keyframes drift {
+      0%   { transform: translate(0, 0) scale(1); }
+      33%  { transform: translate(30px, -20px) scale(1.05); }
+      66%  { transform: translate(-20px, 15px) scale(0.97); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+
+    /* Geometric network SVG canvas */
+    #network-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 0.18;
+    }
+
+    .hero-content { position: relative; z-index: 2; text-align: center; max-width: 800px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59,130,246,0.08);
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      text-transform: uppercase;
+    }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse-dot 2s ease-in-out infinite; }
+    @keyframes pulse-dot { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.4); } }
+
+    .hero-title {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--main);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title span {
+      background: linear-gradient(135deg, #1D4ED8 0%, #3B82F6 50%, #0EA5E9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      color: var(--gray);
+      line-height: 1.9;
+      margin-bottom: 2.5rem;
+      font-weight: 400;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--main);
+      color: #fff;
+      border: none;
+      padding: 15px 32px;
+      border-radius: 100px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 4px 24px rgba(15,23,42,0.15);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(15,23,42,0.22);
+      background: #1E293B;
+    }
+    .btn-primary svg { transition: transform 0.2s ease; }
+    .btn-primary:hover svg { transform: translateX(3px); }
+
+    .btn-accent {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 15px 32px;
+      border-radius: 100px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 24px rgba(59,130,246,0.3);
+    }
+    .btn-accent:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(59,130,246,0.45);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: #94A3B8;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, #CBD5E1, transparent);
+      animation: scroll-anim 2s ease-in-out infinite;
+    }
+    @keyframes scroll-anim { 0%,100% { opacity:1; transform:scaleY(1); } 50% { opacity:0.4; transform:scaleY(0.6); } }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2rem;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226,232,240,0.6);
+      transition: box-shadow 0.3s ease;
+    }
+    nav.scrolled { box-shadow: 0 2px 20px rgba(15,23,42,0.07); }
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--main);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--main);
+      color: #fff;
+      padding: 9px 20px;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 1.5rem; }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--main);
+      margin-bottom: 1.2rem;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--gray);
+      line-height: 1.8;
+      max-width: 540px;
+    }
+
+    /* ── PAIN CARDS ── */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .pain-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .pain-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(15,23,42,0.08);
+      border-color: #BFDBFE;
+    }
+    .pain-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .pain-text {
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.6;
+      color: #334155;
+    }
+
+    /* ── PHILOSOPHY ── */
+    .philosophy-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .philosophy-body {
+      font-size: 1.05rem;
+      line-height: 2;
+      color: #475569;
+      font-weight: 400;
+    }
+    .philosophy-body p + p { margin-top: 1.2rem; }
+    .philosophy-body strong { color: var(--main); font-weight: 600; }
+
+    /* ── AI FORCE CARDS ── */
+    .force-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .force-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      cursor: default;
+      transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), box-shadow 0.3s ease, border-color 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .force-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #EFF6FF 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .force-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 48px rgba(59,130,246,0.12);
+      border-color: #93C5FD;
+    }
+    .force-card:hover::before { opacity: 1; }
+    .force-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #DBEAFE, #BFDBFE);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+      color: var(--accent);
+      position: relative;
+      z-index: 1;
+    }
+    .force-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--main);
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .force-desc {
+      font-size: 0.85rem;
+      color: var(--gray);
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline { max-width: 600px; margin: 0 auto; position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    .tl-item {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      align-items: flex-start;
+    }
+    .tl-dot {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      z-index: 1;
+    }
+    .tl-body { padding-top: 0.8rem; }
+    .tl-title { font-size: 1rem; font-weight: 700; color: var(--main); margin-bottom: 0.3rem; }
+    .tl-desc { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
+
+    /* ── MONITOR CARD ── */
+    .monitor-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%);
+      border-radius: 28px;
+      padding: 3rem 2.5rem;
+      color: #fff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(15,23,42,0.25);
+    }
+    .monitor-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,0.3), transparent 70%);
+    }
+    .monitor-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14,165,233,0.2), transparent 70%);
+    }
+    .monitor-badge {
+      display: inline-block;
+      background: rgba(59,130,246,0.2);
+      border: 1px solid rgba(59,130,246,0.4);
+      color: #93C5FD;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      position: relative; z-index: 1;
+    }
+    .monitor-title {
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      position: relative; z-index: 1;
+    }
+    .monitor-specs {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      position: relative; z-index: 1;
+    }
+    .spec-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .spec-label { font-size: 0.72rem; color: #94A3B8; letter-spacing: 0.06em; text-transform: uppercase; }
+    .spec-value { font-size: 1rem; font-weight: 600; color: #fff; }
+
+    /* ── PROFILE ── */
+    .profile-card {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .profile-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #DBEAFE, #93C5FD);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1D4ED8;
+      border: 3px solid #BFDBFE;
+    }
+    .profile-name { font-size: 1.25rem; font-weight: 700; color: var(--main); margin-bottom: 0.25rem; }
+    .profile-title { font-size: 0.85rem; color: var(--accent); font-weight: 500; margin-bottom: 1rem; }
+    .profile-desc { font-size: 0.9rem; color: #475569; line-height: 1.8; }
+    .profile-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
+    .profile-tag {
+      background: var(--accent-light);
+      color: #1D4ED8;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      background: linear-gradient(160deg, #0F172A 0%, #0C1E3B 60%, #0F172A 100%);
+      color: #fff;
+      text-align: center;
+      padding: 7rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,0.12), transparent 60%);
+      pointer-events: none;
+    }
+    .final-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 1rem;
+      position: relative; z-index: 1;
+    }
+    .final-title span { color: #60A5FA; }
+    .final-sub {
+      font-size: 1.05rem;
+      color: #94A3B8;
+      line-height: 1.9;
+      margin-bottom: 2.5rem;
+      position: relative; z-index: 1;
+    }
+    .final-cta .btn-accent { position: relative; z-index: 1; font-size: 1rem; padding: 16px 36px; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.8rem;
+      color: #94A3B8;
+    }
+
+    /* ── FADE-IN ANIMATION ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up.delay-1 { transition-delay: 0.1s; }
+    .fade-up.delay-2 { transition-delay: 0.2s; }
+    .fade-up.delay-3 { transition-delay: 0.3s; }
+    .fade-up.delay-4 { transition-delay: 0.4s; }
+
+    /* ── DIVIDER ── */
+    .divider { height: 1px; background: var(--border); max-width: 1100px; margin: 0 auto; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .profile-card { flex-direction: column; align-items: center; text-align: center; }
+      .profile-tags { justify-content: center; }
+      .monitor-specs { gap: 1.2rem; }
+      .timeline::before { left: 24px; }
+      .tl-dot { width: 48px; height: 48px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">受験の<span>その先</span></a>
+  <a href="https://lin.ee/xoM02zI" target="_blank" rel="noopener" class="nav-cta">
+    無料モニターに応募
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Animated network SVG -->
+  <svg id="network-canvas" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+    <g id="network-lines" stroke="#3B82F6" stroke-width="0.6" fill="none"></g>
+    <g id="network-nodes"></g>
+  </svg>
+
+  <div class="hero-content">
+    <div class="eyebrow fade-up">
+      <span class="eyebrow-dot"></span>
+      AI時代の家庭教師サービス
+    </div>
+    <h1 class="hero-title fade-up delay-1">
+      受験合格だけで<br/>終わらせない。<br/>
+      <span>AI時代を生き抜く力を</span><br/>育てる家庭教師
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      勉強法、AI活用、進路相談を通じて、<br/>
+      自分で学び続けられる人を育てます。
+    </p>
+    <a href="https://lin.ee/xoM02zI" target="_blank" rel="noopener" class="btn-primary fade-up delay-3">
+      無料モニターに応募する
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PAIN SECTION -->
+<section style="background:#fff; text-align:center;">
+  <p class="section-tag fade-up">共感</p>
+  <h2 class="section-title fade-up delay-1" style="text-align:center; margin-bottom:3rem;">こんな悩みありませんか？</h2>
+
+  <div class="pain-grid">
+    <div class="pain-card fade-up delay-1">
+      <div class="pain-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 6v4m0 4h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+      <p class="pain-text">勉強法がわからない、<br/>何から始めればいいか迷っている</p>
+    </div>
+    <div class="pain-card fade-up delay-2">
+      <div class="pain-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="pain-text">将来が不安、自分のキャリアが<br/>見えてこない</p>
+    </div>
+    <div class="pain-card fade-up delay-3">
+      <div class="pain-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="pain-text">AIをどう使えばいいか<br/>わからない</p>
+    </div>
+    <div class="pain-card fade-up delay-1">
+      <div class="pain-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="pain-text">頑張っているのに成果が出ない、<br/>努力が実感できない</p>
+    </div>
+    <div class="pain-card fade-up delay-2">
+      <div class="pain-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="pain-text">受験の先が見えない、<br/>合格後の自分をイメージできない</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHILOSOPHY -->
+<section style="background:#F8FAFC; text-align:center;">
+  <p class="section-tag fade-up" style="display:block; text-align:center;">教育理念</p>
+  <h2 class="section-title fade-up delay-1" style="text-align:center; margin-bottom:2.5rem;">なぜこの活動を始めたのか</h2>
+  <div class="philosophy-inner">
+    <div class="philosophy-body fade-up delay-2">
+      <p>私は受験勉強を経験する中で、大きな<strong>違和感</strong>を感じていました。</p>
+      <p><strong>大学合格は大切です。</strong><br/>しかし、それだけでこの先の人生が保証される時代ではありません。</p>
+      <p>AIが急速に進化する今、本当に必要なのは、<br/><strong>自分で学び続けられる力</strong>だと考えています。</p>
+      <p>私は「大学合格」で終わらず、<br/>社会に出た後も成長し続けられる人を増やしたいと思っています。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AI FORCE -->
+<section style="background:#fff; text-align:center;">
+  <p class="section-tag fade-up">3つの力</p>
+  <h2 class="section-title fade-up delay-1" style="text-align:center; margin-bottom:3rem;">AI時代に必要な力</h2>
+
+  <div class="force-grid">
+    <div class="force-card fade-up delay-1">
+      <div class="force-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="force-label">学習力</div>
+      <div class="force-desc">自分で学び続ける力<br/>正しい学習法を身につけ、どんな環境でも成長できる</div>
+    </div>
+    <div class="force-card fade-up delay-2">
+      <div class="force-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="force-label">AI活用力</div>
+      <div class="force-desc">AIを使いこなす力<br/>ChatGPTなど最新ツールを武器にして学習効率を最大化</div>
+    </div>
+    <div class="force-card fade-up delay-3">
+      <div class="force-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="force-label">自走力</div>
+      <div class="force-desc">自ら考え行動する力<br/>指示待ちにならず、自分でゴールを設定し突き進む</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TIMELINE -->
+<section style="background:#F8FAFC;">
+  <div style="max-width:900px; margin:0 auto;">
+    <div style="text-align:center; margin-bottom:3rem;">
+      <p class="section-tag fade-up">指導の流れ</p>
+      <h2 class="section-title fade-up delay-1" style="text-align:center;">どのように指導するか</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item fade-up">
+        <div class="tl-dot">01</div>
+        <div class="tl-body">
+          <div class="tl-title">現状分析</div>
+          <div class="tl-desc">学習状況・目標・強みと弱みを丁寧にヒアリング。あなたの現在地を正確に把握します。</div>
+        </div>
+      </div>
+      <div class="tl-item fade-up delay-1">
+        <div class="tl-dot">02</div>
+        <div class="tl-body">
+          <div class="tl-title">学習計画作成</div>
+          <div class="tl-desc">目標から逆算したオーダーメイドの学習スケジュールを一緒に設計。無理なく続けられる計画を立てます。</div>
+        </div>
+      </div>
+      <div class="tl-item fade-up delay-2">
+        <div class="tl-dot">03</div>
+        <div class="tl-body">
+          <div class="tl-title">AI活用指導</div>
+          <div class="tl-desc">ChatGPTや各種AIツールを使った効率的な学習方法を実践形式でレクチャー。AI時代の学び方を習得します。</div>
+        </div>
+      </div>
+      <div class="tl-item fade-up delay-3">
+        <div class="tl-dot">04</div>
+        <div class="tl-body">
+          <div class="tl-title">個別面談</div>
+          <div class="tl-desc">定期的なオンライン面談で進捗確認・進路相談・悩みの解消。一人で抱え込まない環境を作ります。</div>
+        </div>
+      </div>
+      <div class="tl-item fade-up delay-4">
+        <div class="tl-dot">05</div>
+        <div class="tl-body">
+          <div class="tl-title">LINEサポート</div>
+          <div class="tl-desc">日々の疑問や不安をLINEでいつでも相談可能。こまめなフォローアップで学習の継続をサポートします。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MONITOR -->
+<section style="background:#fff;">
+  <div class="monitor-card fade-up">
+    <div class="monitor-badge">🎯 夏休み限定</div>
+    <h2 class="monitor-title">夏休み限定モニター募集</h2>
+    <div class="monitor-specs">
+      <div class="spec-item">
+        <span class="spec-label">募集人数</span>
+        <span class="spec-value">3名</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">対象</span>
+        <span class="spec-value">高校生</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">形式</span>
+        <span class="spec-value">オンライン</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">料金</span>
+        <span class="spec-value" style="color:#60A5FA;">無料</span>
+      </div>
+    </div>
+    <p style="color:#94A3B8; font-size:0.88rem; margin-bottom:2rem; line-height:1.7;">
+      夏休みを最大限に活かしたい高校生へ。<br/>
+      AI活用×学習法改革で、この夏から変わろう。
+    </p>
+    <a href="https://lin.ee/xoM02zI" target="_blank" rel="noopener" class="btn-accent">
+      LINEで応募する
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROFILE -->
+<section style="background:#F8FAFC;">
+  <div style="max-width:900px; margin:0 auto;">
+    <div style="text-align:center; margin-bottom:3rem;">
+      <p class="section-tag fade-up">講師プロフィール</p>
+      <h2 class="section-title fade-up delay-1" style="text-align:center;">あなたを担当する講師</h2>
+    </div>
+    <div class="profile-card fade-up delay-2">
+      <div class="profile-avatar">谷</div>
+      <div>
+        <div class="profile-name">谷本 龍心</div>
+        <div class="profile-title">AI家庭教師 / 関西大学 総合情報学部 1回生</div>
+        <div class="profile-desc">
+          市立西宮高校卒業後、関西大学総合情報学部へ進学。在学中にAIと教育の掛け合わせに着目し、本サービスを立ち上げる。受験を経験したからこそわかる「合格後の不安」を解消したいという想いから、単なる学習指導にとどまらず、AI時代を生き抜くための思考力・自走力・AI活用力を育てる独自のカリキュラムを開発。現役大学生ならではのリアルな視点で、一人ひとりに寄り添った指導を行う。
+        </div>
+        <div class="profile-tags">
+          <span class="profile-tag">関西大学 総合情報学部</span>
+          <span class="profile-tag">市立西宮高校 卒</span>
+          <span class="profile-tag">AI活用</span>
+          <span class="profile-tag">学習コーチング</span>
+          <span class="profile-tag">進路相談</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2 class="final-title fade-up">
+    受験のその先へ。<br/>
+    <span>AI時代を生き抜く力を</span>、<br/>一緒に育てましょう。
+  </h2>
+  <p class="final-sub fade-up delay-1">
+    まずはLINEで気軽にご相談ください。<br/>
+    夏休みモニター枠は残り3名です。
+  </p>
+  <a href="https://lin.ee/xoM02zI" target="_blank" rel="noopener" class="btn-accent fade-up delay-2">
+    無料モニターに応募する
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</section>
+
+<footer>
+  <p>© 2025 受験のその先 | 谷本龍心</p>
+</footer>
+
+<script>
+  // ── NAV SCROLL ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // ── INTERSECTION OBSERVER (fade-up) ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Hero elements visible on load
+  setTimeout(() => {
+    document.querySelectorAll('.hero .fade-up').forEach(el => el.classList.add('visible'));
+  }, 200);
+
+  // ── NETWORK ANIMATION ──
+  const svg = document.getElementById('network-canvas');
+  const linesGroup = document.getElementById('network-lines');
+  const nodesGroup = document.getElementById('network-nodes');
+
+  const W = 1200, H = 700;
+  const NODE_COUNT = 28;
+  const CONNECT_DIST = 200;
+
+  const nodes = Array.from({ length: NODE_COUNT }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    r: Math.random() * 3 + 1.5
+  }));
+
+  // Create SVG elements
+  const lineEls = [];
+  const circleEls = nodes.map(n => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', n.r);
+    c.setAttribute('fill', '#3B82F6');
+    nodesGroup.appendChild(c);
+    return c;
+  });
+
+  function animate() {
+    // Move nodes
+    nodes.forEach(n => {
+      n.x += n.vx;
+      n.y += n.vy;
+      if (n.x < 0 || n.x > W) n.vx *= -1;
+      if (n.y < 0 || n.y > H) n.vy *= -1;
+    });
+
+    // Update circles
+    nodes.forEach((n, i) => {
+      circleEls[i].setAttribute('cx', n.x);
+      circleEls[i].setAttribute('cy', n.y);
+    });
+
+    // Update lines
+    linesGroup.innerHTML = '';
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < CONNECT_DIST) {
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', nodes[i].x);
+          line.setAttribute('y1', nodes[i].y);
+          line.setAttribute('x2', nodes[j].x);
+          line.setAttribute('y2', nodes[j].y);
+          line.setAttribute('stroke-opacity', (1 - dist / CONNECT_DIST) * 0.7);
+          linesGroup.appendChild(line);
+        }
+      }
+    }
+
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
+</body>
+</html>
